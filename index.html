@@ -1393,6 +1393,93 @@
       #cursor { left: 0; top: 0; transform: translate3d(-100px, -100px, 0); will-change: transform; transition: none; }
       body.down #cursor { transform: none; }
       .sleigh, .herd, .pet { contain: layout paint; }
+
+      /* ===== Envelope letter ===== */
+      .envelope-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
+      .envelope { position: relative; width: min(380px, 84vw); aspect-ratio: 19 / 12; border: 0; padding: 0; background: none;
+        cursor: pointer; pointer-events: auto; margin-top: 70px; transition: transform .3s; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
+      .envelope:hover { transform: translateY(-6px) rotate(-1.5deg); }
+      .envelope > span { position: absolute; left: 0; width: 100%; }
+      .env-back { inset: 0; height: 100%; border-radius: 14px; background: linear-gradient(135deg, #b3002d, #ff2e4d); }
+      .env-letter { left: 7% !important; width: 86% !important; height: 88%; bottom: 6%; border-radius: 10px;
+        background: repeating-linear-gradient(#fffdf6 0 26px, #f3e9d6 26px 27px); display: grid; place-items: start center; padding-top: 10%;
+        font: 700 clamp(16px, 4vw, 22px) "Playfair Display", "Pretendard Variable", serif; color: #c4002a;
+        transition: transform .8s .35s cubic-bezier(.3,1.4,.5,1); }
+      .env-front { bottom: 0; height: 100%; border-radius: 14px;
+        background: linear-gradient(160deg, #ff4d6d, #d6003a); clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%); }
+      .env-flap { top: 0; height: 62%; transform-origin: top; border-radius: 14px 14px 0 0;
+        background: linear-gradient(180deg, #ff6b88, #e0103f); clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transition: transform .6s cubic-bezier(.6,0,.3,1), z-index 0s .3s; z-index: 3; }
+      .env-seal { top: 46%; left: 50% !important; width: 54px !important; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; z-index: 4;
+        display: grid; place-items: center; font-size: 24px; color: #fff3c4;
+        background: radial-gradient(circle at 35% 30%, #ffdf6b, #d99a00); box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25);
+        transition: transform .4s, opacity .4s; }
+      .envelope.open .env-flap { transform: rotateX(180deg); z-index: 0; }
+      .envelope.open .env-seal { transform: scale(0) rotate(90deg); opacity: 0; }
+      .envelope.open .env-letter { transform: translateY(-58%); }
+      .envelope.open { pointer-events: none; }
+      .letter-card { width: min(560px, 90vw); max-height: 0; overflow: hidden; opacity: 0; margin-top: 26px; border-radius: 22px;
+        background: repeating-linear-gradient(#fffdf6 0 34px, #f1e6d0 34px 35px); color: #3a1020;
+        box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.1);
+        transition: max-height 1s ease, opacity .6s ease, padding .6s; padding: 0 34px; pointer-events: auto; }
+      .letter-card.show { max-height: 900px; opacity: 1; padding: 34px; }
+      .letter-text { font: 500 clamp(17px, 2.2vw, 20px)/35px "Pretendard Variable", sans-serif; white-space: pre-wrap; min-height: 35px; }
+      .letter-text::after { content: "|"; color: #ff2e4d; animation: caret .8s steps(1) infinite; }
+      .letter-text.done::after { content: ""; }
+      @keyframes caret { 50% { opacity: 0; } }
+      .letter-sign { margin-top: 18px; text-align: right; font: italic 600 18px "Playfair Display", serif; color: #c4002a; opacity: 0; transition: opacity 1s; }
+      .letter-sign.show { opacity: 1; }
+
+      /* ===== Advent calendar ===== */
+      .advent { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; width: min(720px, 92vw); }
+      .door-cell { position: relative; aspect-ratio: 1; perspective: 700px; pointer-events: auto; }
+      .door-cell.special .door { animation: specialGlow 2s ease-in-out infinite alternate; }
+      @keyframes specialGlow { to { box-shadow: inset 0 0 0 2px #fff, 0 0 26px 4px rgba(255,200,80,.75); } }
+      .door-prize { position: absolute; inset: 0; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 4px; padding: 6px; text-align: center; background: rgba(255,255,255,.95); color: #3a1020; box-shadow: inset 0 0 0 3px var(--dc); }
+      .door-prize b { font-size: clamp(26px, 5vw, 40px); line-height: 1; }
+      .door-prize small { font-size: clamp(9px, 1.3vw, 12px); font-weight: 600; line-height: 1.3; word-break: keep-all; }
+      .door { position: absolute; inset: 0; border: 0; border-radius: 16px; cursor: pointer; transform-origin: left center;
+        background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 50%), var(--dc);
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), inset 0 -6px 0 rgba(0,0,0,.18), 0 10px 22px -8px var(--dc);
+        color: #fff; font: italic 700 clamp(22px, 4vw, 34px) "Playfair Display", serif; text-shadow: 0 2px 6px rgba(0,0,0,.3);
+        transition: transform .9s cubic-bezier(.4,1.3,.5,1), box-shadow .3s; backface-visibility: hidden; }
+      .door::after { content: ""; position: absolute; right: 12%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: #ffe7a3; box-shadow: 0 0 6px #ffd23f; }
+      .door:hover { box-shadow: inset 0 0 0 2px #fff, inset 0 -6px 0 rgba(0,0,0,.18), 0 14px 28px -8px var(--dc); }
+      .door-cell.open .door { transform: rotateY(-108deg); pointer-events: none; }
+      .door-cell.locked .door { filter: saturate(.7) brightness(.82); }
+      .door-cell.locked .door::before { content: "🔒"; position: absolute; top: 6px; right: 8px; font-size: 13px; font-style: normal; }
+      .door-cell.shake { animation: lockshake .5s; }
+      @keyframes lockshake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+      /* ===== Christmas cracker ===== */
+      .cracker-wrap { display: flex; flex-direction: column; align-items: center; }
+      .cracker { position: relative; width: min(460px, 88vw); height: 130px; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+      .cr-half { position: absolute; top: 35px; width: 50%; height: 60px; transition: transform .7s cubic-bezier(.2,1.4,.4,1); }
+      .cr-half::before { content: ""; position: absolute; top: 0; height: 100%; width: 64%;
+        background: repeating-linear-gradient(-45deg, #ff2e4d 0 14px, #fff 14px 20px, #19c37d 20px 34px, #fff 34px 40px); box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), inset 0 6px 0 rgba(255,255,255,.35); }
+      .cr-half i { position: absolute; top: -12px; width: 26%; height: 84px; background: linear-gradient(90deg, #ffd23f, #ffb000);
+        box-shadow: inset 0 -8px 0 rgba(0,0,0,.12); }
+      .cr-left { left: 0; } .cr-left::before { right: 0; border-radius: 4px 0 0 4px; } .cr-left i { left: 4%; clip-path: polygon(0 0, 100% 30%, 100% 70%, 0 100%); }
+      .cr-right { right: 0; } .cr-right::before { left: 0; border-radius: 0 4px 4px 0; } .cr-right i { right: 4%; clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 70%); }
+      .cracker:hover .cr-left { transform: translateX(-6px) rotate(-2deg); } .cracker:hover .cr-right { transform: translateX(6px) rotate(2deg); }
+      .cracker.popped .cr-left { transform: translateX(-34%) rotate(-16deg); }
+      .cracker.popped .cr-right { transform: translateX(34%) rotate(16deg); }
+      .cr-prize { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0); display: flex; flex-direction: column; align-items: center; gap: 6px;
+        transition: transform .6s .15s cubic-bezier(.3,1.8,.5,1); z-index: 2; }
+      .cracker.popped .cr-prize { transform: translate(-50%, -50%) scale(1); }
+      .cr-crown { font-size: 46px; filter: drop-shadow(0 0 14px #ffd23f); animation: crown 1.6s ease-in-out infinite; }
+      @keyframes crown { 50% { transform: translateY(-6px) rotate(6deg); } }
+      .cr-text { white-space: nowrap; font-weight: 700; font-size: clamp(14px, 3.4vw, 18px); color: #3a1020; background: #fff; padding: 8px 16px; border-radius: 12px;
+        box-shadow: 0 0 0 3px #ffd23f, 0 10px 30px rgba(0,0,0,.35); }
+      .cr-again { margin-top: 30px; font-size: 14px; color: var(--ink-soft); opacity: 0; transition: opacity .6s .6s; }
+      .cracker.popped + .cr-again { opacity: 1; }
+
+      @media (max-width: 700px) {
+        .advent { gap: 8px; }
+        .door-cell .door, .door-prize { border-radius: 11px; }
+        .letter-card.show { padding: 24px 20px; }
+      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         .reveal { opacity: 1; transform: none; }
@@ -1668,6 +1755,28 @@
         <div class="caption reveal">예쁜 찍찍이 <span class="heart" role="button" aria-label="서프라이즈">🤍</span></div>
       </section>
 
+      <!-- LETTER -->
+      <section class="section">
+        <div class="section-head reveal">
+          <span class="kicker">A Letter for You</span>
+          <h2>초연이에게 온 편지 💌</h2>
+          <p>봉투를 눌러 열어보세요</p>
+        </div>
+        <div class="envelope-wrap reveal">
+          <button class="envelope" id="envelope" aria-label="편지 열기">
+            <span class="env-back"></span>
+            <span class="env-letter"><span>To. 초연 💖</span></span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="env-seal">❤</span>
+          </button>
+          <div class="letter-card" id="letterCard" aria-live="polite">
+            <div class="letter-text" id="letterText"></div>
+            <div class="letter-sign" id="letterSign">— 2026년 크리스마스에 🎄</div>
+          </div>
+        </div>
+      </section>
+
       <!-- COUNTDOWN -->
       <section class="section">
         <div class="panel reveal">
@@ -1680,6 +1789,16 @@
             <div class="cd" style="--g: #4dd8ff"><b id="s">0</b><small>SECONDS · 초</small></div>
           </div>
         </div>
+      </section>
+
+      <!-- ADVENT CALENDAR -->
+      <section class="section">
+        <div class="section-head reveal">
+          <span class="kicker">Advent Calendar</span>
+          <h2>크리스마스 어드벤트 캘린더 🗓️</h2>
+          <p>매일 하나씩 열 수 있어요 · 오늘까지의 문을 눌러보세요</p>
+        </div>
+        <div class="advent reveal" id="advent"></div>
       </section>
 
       <!-- GIFTS -->
@@ -1713,6 +1832,23 @@
       </div>
       </section>
 
+      <!-- CRACKER -->
+      <section class="section">
+        <div class="section-head reveal">
+          <span class="kicker">Pull the Cracker</span>
+          <h2>크리스마스 크래커 당기기 🎉</h2>
+          <p>크래커를 눌러서 터뜨려보세요 · 오늘의 운세가 나와요</p>
+        </div>
+        <div class="cracker-wrap reveal">
+          <button class="cracker" id="cracker" aria-label="크래커 당기기">
+            <span class="cr-half cr-left"><i></i></span>
+            <span class="cr-half cr-right"><i></i></span>
+            <span class="cr-prize"><b class="cr-crown">👑</b><span class="cr-text" id="crText"></span></span>
+          </button>
+          <div class="cr-again" id="crAgain">한 번 더 당기려면 다시 눌러요 ↻</div>
+        </div>
+      </section>
+
       <!-- HOW TO PLAY -->
       <section class="section">
         <div class="section-head reveal">
@@ -1725,6 +1861,8 @@
           <li><i>🎄</i><b>트리 장식</b><span>트리를 누르면 오너먼트가 달려요</span></li>
           <li><i>🛷</i><b>산타 썰매</b><span>썰매를 누르면 선물이 떨어져요</span></li>
           <li><i>🔮</i><b>스노우볼</b><span>스페이스바 · 폰을 흔들어보세요</span></li>
+          <li><i>💌</i><b>편지</b><span>봉투를 열면 편지가 타자기처럼 써져요</span></li>
+          <li><i>🗓️</i><b>어드벤트 캘린더</b><span>매일 새로운 문이 열려요 · 25일엔 특별한 선물</span></li>
           <li><i>🤫</i><b>비밀 코드</b><span><kbd>choyeon</kbd> · <kbd>love</kbd> 를 입력해보세요</span></li>
         </ul>
       </section>
@@ -2435,7 +2573,7 @@
       addEventListener("click", (e) => {
         if (
           e.target.closest(
-            ".gift,.btn,.tree,.snowman,.deer-stand,#photo,.name span,.wish-box",
+            ".gift,.btn,.tree,.snowman,.deer-stand,#photo,.name span,.wish-box,.envelope,.door-cell,.cracker,.letter-card",
           )
         )
           return;
@@ -3387,6 +3525,123 @@
           clearTimeout(songTimer);
           ac && ac.close();
           ac = null;
+        }
+      });
+
+
+      /* ================= letter ================= */
+      // ✏️ 편지 내용은 여기서 바꾸면 돼요
+      const LETTER = `초연아, 메리 크리스마스! 🎄
+
+올 한 해도 정말 수고 많았어.
+네가 웃을 때마다 주변이 반짝반짝 빛나는 것 같아 ✨
+
+추운 겨울에도 늘 따뜻하고 포근하길,
+새해에는 바라는 일들이 전부 이루어지길 바랄게.
+
+언제나 고맙고, 언제나 응원해! 💖`;
+      const envelope = $("#envelope"), letterCard = $("#letterCard"), letterText = $("#letterText");
+      envelope.addEventListener("click", (e) => {
+        e.stopPropagation();
+        envelope.classList.add("open");
+        jingle(2);
+        const r = envelope.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height * 0.3, 60, ["💌", "💖", "✨"]);
+        setTimeout(() => {
+          letterCard.classList.add("show");
+          let i = 0;
+          const chars = [...LETTER];
+          const typer = setInterval(() => {
+            letterText.textContent += chars[i++] || "";
+            if (i >= chars.length) {
+              clearInterval(typer);
+              letterText.classList.add("done");
+              $("#letterSign").classList.add("show");
+              jingle(3);
+            }
+          }, 55);
+        }, 1100);
+      });
+
+      /* ================= advent calendar ================= */
+      const ADVENT = [
+        ["☃️", "눈사람처럼 포근한 하루!", "snow"], ["🍪", "달콤한 쿠키 한 입 🍪", "burst"], ["🧣", "목도리 꼭 하고 다니기!", "burst"],
+        ["⭐", "오늘의 별은 초연이", "rocket"], ["🎵", "징글벨 한 소절 🎶", "jingle"], ["🦌", "루돌프가 인사해요", "gift"],
+        ["🍫", "핫초코 마시는 날 ☕", "burst"], ["🎁", "산타가 선물을 떨어뜨렸어요!", "gift"], ["❄️", "눈보라 경보! 🌨️", "globe"],
+        ["🕯️", "따뜻한 밤 보내기", "burst"], ["🧸", "곰돌이가 꼭 안아줄게", "burst"], ["🎆", "오늘은 불꽃놀이!", "rocket"],
+        ["🍰", "케이크 먹어도 되는 날", "burst"], ["💌", "누군가 네 생각 중이야", "burst"], ["🌟", "소원 하나 빌어봐요", "rocket"],
+        ["🎄", "트리를 꾸며볼까요?", "burst"], ["🧦", "양말 속에 행운 🍀", "gift"], ["🔔", "종소리 딸랑딸랑", "jingle"],
+        ["🌨️", "스노우볼을 흔들어요", "globe"], ["🍬", "사탕처럼 달콤하게", "burst"], ["😆", "오늘도 많이 웃기!", "rocket"],
+        ["🛷", "썰매 타러 가자!", "gift"], ["🎅", "산타가 오고 있어요!", "rocket"], ["✨", "크리스마스 이브 ✨", "rocket"],
+        ["💖", "메리 크리스마스, 초연아!", "finale"],
+      ];
+      const ADVENT_COLORS = ["#ff2e4d", "#19c37d", "#ffb000", "#4d9bff", "#ff5fc8", "#9b5bff", "#00b8b0", "#ff7a2e"];
+      const adventOrder = [17, 5, 12, 1, 22, 9, 3, 14, 20, 7, 11, 24, 2, 16, 8, 19, 4, 13, 23, 6, 10, 21, 15, 18, 25];
+      const openedDoors = new Set(JSON.parse(localStorage.getItem("choyeonAdvent") || "[]"));
+      const adventEl = $("#advent");
+      function dayUnlocked(d) {
+        const now = new Date();
+        if (now.getMonth() === 11) return now.getDate() >= d; // December: one door per day
+        return true; // outside December everything can be opened
+      }
+      adventOrder.forEach((d, idx) => {
+        const [emo, msg] = ADVENT[d - 1];
+        const cell = document.createElement("div");
+        cell.className = "door-cell" + (d === 25 ? " special" : "");
+        cell.style.setProperty("--dc", d === 25 ? "linear-gradient(135deg,#ff2e4d,#ffb000,#19c37d,#4d9bff,#9b5bff)" : ADVENT_COLORS[idx % ADVENT_COLORS.length]);
+        cell.innerHTML = `<div class="door-prize"><b>${emo}</b><small>${msg}</small></div><button class="door" aria-label="${d}일">${d}</button>`;
+        if (d === 25) cell.querySelector(".door-prize").style.boxShadow = "inset 0 0 0 3px #ffb000";
+        if (openedDoors.has(d)) cell.classList.add("open");
+        else if (!dayUnlocked(d)) cell.classList.add("locked");
+        cell.querySelector(".door").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!dayUnlocked(d)) {
+            cell.classList.remove("shake"); void cell.offsetWidth; cell.classList.add("shake");
+            const left = d - new Date().getDate();
+            hoho(e.clientX - 60, e.clientY - 50, `D-${left} 🔒 아직이에요!`);
+            return;
+          }
+          cell.classList.add("open");
+          openedDoors.add(d);
+          localStorage.setItem("choyeonAdvent", JSON.stringify([...openedDoors]));
+          adventEffect(ADVENT[d - 1][2], e.clientX, e.clientY);
+        });
+        adventEl.appendChild(cell);
+      });
+      function adventEffect(kind, x, y) {
+        jingle(1);
+        if (kind === "snow") { for (let k = 0; k < 60; k++) addFlake(x + rand(-60, 60), y + rand(-40, 20), true); }
+        else if (kind === "rocket") { launch(x, Math.max(60, y - H * 0.4), ["peony", "star", "ring", "heart", "crackle"][(Math.random() * 5) | 0], rand(0, 360)); }
+        else if (kind === "gift") { for (let k = 0; k < 4; k++) setTimeout(() => gifts.push({ x: x + rand(-40, 40), y: y - 40, vx: rand(-1, 1), vy: rand(-4, -2), rot: 0, vr: rand(-0.1, 0.1), e: GIFT_EMOJI[(Math.random() * GIFT_EMOJI.length) | 0] }), k * 150); }
+        else if (kind === "globe") shakeGlobe();
+        else if (kind === "jingle") { [0, 200, 400, 650].forEach((d2, k) => setTimeout(() => jingle((k % 3) + 1), d2)); burst(x, y, 50, ["🎵", "🎶", "🔔"]); }
+        else if (kind === "finale") { burst(x, y, 120, ["💖", "🎄", "⭐"]); setTimeout(() => nameFirework("박초연"), 400); }
+        if (kind !== "finale") burst(x, y, 50, ["✨", "⭐"]);
+      }
+
+      /* ================= christmas cracker ================= */
+      const FORTUNES = [
+        "올해의 운세: 대박 🍀", "곧 좋은 소식이 와요 📬", "산타의 착한 아이 명단 1등 🎅", "2027년엔 꿈이 이뤄져요 🌈",
+        "오늘은 맛있는 거 먹는 날 🍰", "웃으면 행운이 와요 😆", "누군가 너를 많이 좋아해 💕", "따뜻한 일이 생길 거예요 ☕",
+        "새해엔 반짝반짝 빛날 거야 ✨", "행운의 숫자: 25 🎄",
+      ];
+      const cracker = $("#cracker");
+      let lastFortune = -1;
+      cracker.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (cracker.classList.contains("popped")) { cracker.classList.remove("popped"); return; }
+        let f; do { f = (Math.random() * FORTUNES.length) | 0; } while (f === lastFortune);
+        lastFortune = f;
+        $("#crText").textContent = FORTUNES[f];
+        cracker.classList.add("popped");
+        const r = cracker.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        boom(true);
+        burst(cx, cy, 140, ["🎉", "🎊", "⭐", "👑"]);
+        // paper confetti streamers to both sides
+        for (let k = 0; k < 60; k++) {
+          const dir = k % 2 ? 1 : -1;
+          parts.push({ x: cx, y: cy, vx: dir * rand(3, 11), vy: rand(-7, 1), life: 1, decay: rand(0.008, 0.014), drag: 0.97, g: 0.12,
+            img: hueSprite(rand(0, 360)), size: rand(10, 16), flicker: Math.random() < 0.3 });
         }
       });
 
