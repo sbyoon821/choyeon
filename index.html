@@ -9,11 +9,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="🎄 박초연 · Merry Christmas" />
     <meta property="og:description" content="초연이를 위한 특별한 크리스마스 카드 ✨ 열어보세요!" />
-    <meta property="og:image" content="https://sbyoon821.github.io/choyeon/choyeon.jpg" />
+    <meta property="og:image" content="https://sbyoon821.github.io/choyeon/choyeon_2.jpg" />
     <meta property="og:url" content="https://sbyoon821.github.io/choyeon/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>" />
-    <link rel="preload" as="image" href="choyeon.jpg" />
+    <link rel="preload" as="image" href="choyeon_2.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -1368,6 +1368,31 @@
       body.lite .name span { filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); }
       body.lite .tree .tl, body.lite .sleigh .leg, body.lite .herd .leg, body.lite .nose-glow { animation: none; }
       body.lite .sky { animation: none; }
+
+      /* ===== click-through fix: the page layer no longer blocks the sleigh, trees, snowman, reindeer ===== */
+      main { pointer-events: none; }
+      main .name span, main .photo, main .gift, main .caption .heart, main .tips li,
+      main .scroll-cue, main .panel, main .eyebrow, main a { pointer-events: auto; }
+
+      /* ===== landscape photo ===== */
+      .photo-wrap { width: min(600px, 86vw); aspect-ratio: 4 / 3; }
+      .photo img { object-position: 55% 30%; }
+
+      /* ===== performance =====
+         Animations INSIDE an SVG make the browser redraw the whole SVG on every frame.
+         steps() makes them update only a few times per second instead of 60. */
+      .leg { animation-timing-function: steps(3, jump-none) !important; }
+      .nose, .nose-glow { animation-timing-function: steps(3, jump-none) !important; }
+      .santa-arm { animation-timing-function: steps(3, jump-none) !important; }
+      .tree .tl { animation-timing-function: steps(2, jump-none) !important; }
+      .star { animation-duration: 8s !important; animation-timing-function: steps(32) !important; }
+      .tree-orn { animation-timing-function: ease-out; }
+      .bulb { will-change: opacity; animation-timing-function: steps(3, jump-none) !important; }
+      .merry { animation-duration: 10s; animation-timing-function: steps(50) !important; }
+      .ornament, .holly, .caption .heart, .scroll-cue span, .frame::before { will-change: transform; }
+      #cursor { left: 0; top: 0; transform: translate3d(-100px, -100px, 0); will-change: transform; transition: none; }
+      body.down #cursor { transform: none; }
+      .sleigh, .herd, .pet { contain: layout paint; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         .reveal { opacity: 1; transform: none; }
@@ -1578,7 +1603,7 @@
       <div class="photo-wrap reveal">
         <div class="photo" id="photo">
           <div class="frame"></div>
-          <img src="choyeon.jpg" alt="박초연의 사진" width="750" height="1004" decoding="async" />
+          <img src="choyeon_2.jpg" alt="박초연의 사진" width="1170" height="878" decoding="async" />
           <div class="shine"></div>
           <svg class="hat" viewBox="0 0 150 120">
             <path
@@ -2173,7 +2198,7 @@
         });
         if (fromMouse) mouseFlakes++;
       }
-      const BASE = Math.min(320, Math.round(W * 0.2));
+      const BASE = Math.min(200, Math.round(W * 0.13));
       for (let i = 0; i < BASE; i++) addFlake(undefined, rand(0, H));
 
       /* ---- cursor ---- */
@@ -2188,8 +2213,7 @@
         mouse.x = x;
         mouse.y = y;
         moved = true;
-        cursor.style.left = x + "px";
-        cursor.style.top = y + "px";
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       }
       addEventListener("mousemove", (e) => pointerAt(e.clientX, e.clientY));
       // touch: finger draws snow, swipes make wind, Rudolph follows your finger
@@ -2460,7 +2484,7 @@
         // auto "lite mode": if this computer can't keep ~40fps, turn off the heaviest effects
         if (!lite && t > 30) {
           slowAvg = slowAvg * 0.97 + dt * 0.03;
-          if (t > 150 && slowAvg > 1.45) goLite();
+          if (t > 150 && slowAvg > 1.25) goLite();
         }
         // spawn snow from the mouse (once per frame, capped)
         if (moved && mouseFlakes < 450) {
