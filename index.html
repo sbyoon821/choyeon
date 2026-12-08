@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Playfair+Display:ital,wght@0,600;1,500;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Playfair+Display:ital,wght@0,600;1,500;1,700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -1480,6 +1480,71 @@
         .door-cell .door, .door-prize { border-radius: 11px; }
         .letter-card.show { padding: 24px 20px; }
       }
+
+      /* ===== handwritten letter ===== */
+      .letter-card { position: relative; transform: rotate(-1.2deg); overflow: visible; }
+      .letter-card:not(.show) { overflow: hidden; }
+      .letter-text { font: 400 clamp(25px, 3vw, 29px)/35px "Nanum Pen Script", cursive; color: #2b1a4a; word-break: keep-all; overflow-wrap: anywhere; }
+      .letter-text::before { content: ""; float: right; width: 112px; height: 140px; } /* text flows around the polaroid */
+      .letter-sign { font: 400 24px "Nanum Pen Script", cursive; color: #e0103f; text-align: left; }
+      .polaroid { position: absolute; top: -26px; right: -18px; width: 120px; padding: 7px 7px 26px; background: #fff; transform: rotate(7deg);
+        box-shadow: 0 10px 24px rgba(0,0,0,.3); margin: 0; z-index: 2; opacity: 0; transition: opacity .6s 1.2s, transform .8s 1.2s cubic-bezier(.3,1.6,.5,1); }
+      .letter-card.show .polaroid { opacity: 1; transform: rotate(7deg) scale(1); }
+      .letter-card:not(.show) .polaroid { transform: rotate(30deg) scale(.4); }
+      .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 35%; display: block; }
+      .polaroid figcaption { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font: 20px "Nanum Pen Script", cursive; color: #444; }
+      .tape { position: absolute; top: -12px; left: 50%; width: 64px; height: 22px; margin-left: -32px; transform: rotate(-4deg);
+        background: rgba(255, 220, 120, .7); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+      .doodle { position: absolute; right: 22px; bottom: 16px; width: 90px; opacity: 0; transition: opacity .8s; }
+      .letter-sign.show ~ .doodle { opacity: .9; }
+
+      /* ===== scratch coupon ===== */
+      .scratch { position: relative; width: min(520px, 90vw); aspect-ratio: 5 / 2; border-radius: 22px; overflow: hidden; pointer-events: auto;
+        box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      .coupon { position: absolute; inset: 0; display: flex; background: linear-gradient(120deg, #fff6d6, #ffe08a 60%, #ffc94d); color: #5a1020; }
+      .coupon-left { width: 28%; display: grid; place-items: center; font-size: clamp(40px, 9vw, 64px); background: linear-gradient(160deg, #ff2e4d, #c4002a);
+        border-right: 3px dashed rgba(255,255,255,.8); }
+      .coupon-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 6%; gap: 6px; }
+      .coupon-body small { font-size: clamp(9px, 1.6vw, 12px); letter-spacing: .14em; font-weight: 700; opacity: .7; }
+      .coupon-body b { font-size: clamp(22px, 4.6vw, 34px); font-weight: 900; letter-spacing: -.03em; }
+      .coupon-body p { font-size: clamp(11px, 2vw, 14px); font-weight: 600; opacity: .8; }
+      #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .8s; }
+      #scratchCanvas.done { opacity: 0; pointer-events: none; }
+
+      /* ===== mini game ===== */
+      .game-start { pointer-events: auto; font: 800 20px "Pretendard Variable", sans-serif; color: #3a0012; padding: 18px 40px; border: 0; border-radius: 999px; cursor: pointer;
+        background: linear-gradient(135deg, #fff3c4, #ffd23f 50%, #ffb000); box-shadow: 0 12px 30px rgba(255,190,0,.35); transition: transform .2s; }
+      .game-start:hover { transform: translateY(-3px) scale(1.04); }
+      .game-best { margin-top: 14px; font-size: 14px; color: var(--ink-soft); min-height: 20px; }
+      .game { position: fixed; inset: 0; z-index: 150; display: none; background: radial-gradient(ellipse at 50% 20%, #1f0d55, #070220 70%); cursor: auto; }
+      .game.on { display: block; }
+      #gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+      .game-hud { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; font: 800 22px "Pretendard Variable", sans-serif; }
+      .game-hud span { padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid var(--line); }
+      .game-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(380px, 88vw); text-align: center; padding: 34px 26px;
+        border-radius: 26px; background: linear-gradient(160deg, #2a1160, #12062e); box-shadow: 0 0 0 1px rgba(255,210,63,.5), 0 30px 80px rgba(0,0,0,.6); }
+      .game-card h3 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+      .game-card p { color: var(--ink-soft); line-height: 1.7; margin-bottom: 22px; }
+      .game-card button { font: 800 17px "Pretendard Variable", sans-serif; padding: 13px 30px; border-radius: 999px; border: 0; cursor: pointer;
+        background: linear-gradient(135deg, #fff3c4, #ffd23f, #ffb000); color: #3a0012; }
+      .game-card .g-close { display: block; margin: 12px auto 0; background: none; color: var(--ink-soft); font-weight: 600; font-size: 14px; }
+      .game-card.hide { display: none; }
+
+      /* ===== peeking santa (easter egg) ===== */
+      .peek { position: fixed; left: -10px; bottom: 120px; z-index: 35; font-size: 74px; border: 0; background: none; cursor: pointer; line-height: 1;
+        transform: translateX(-120%) rotate(30deg); transition: transform .8s cubic-bezier(.3,1.5,.5,1); filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+      .peek.show { transform: translateX(-28%) rotate(18deg); animation: peekwiggle 1.6s ease-in-out .8s infinite; }
+      @keyframes peekwiggle { 50% { transform: translateX(-20%) rotate(8deg); } }
+
+      /* ===== select-to-reveal secret ===== */
+      .secret-text { margin-top: 10px; color: transparent; font-size: 13px; pointer-events: auto; user-select: text; }
+      .secret-text::selection { background: #ff2e4d; color: #fff; }
+
+      @media (max-width: 700px) {
+        .letter-text::before { width: 80px; height: 100px; }
+        .polaroid { width: 90px; top: -30px; right: -6px; }
+        .peek { font-size: 56px; bottom: 100px; }
+      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         .reveal { opacity: 1; transform: none; }
@@ -1771,8 +1836,10 @@
             <span class="env-seal">❤</span>
           </button>
           <div class="letter-card" id="letterCard" aria-live="polite">
+            <figure class="polaroid"><span class="tape"></span><img src="choyeon.jpg" alt="" loading="lazy" /><figcaption>찍찍이 🐭</figcaption></figure>
             <div class="letter-text" id="letterText"></div>
-            <div class="letter-sign" id="letterSign">— 2026년 크리스마스에 🎄</div>
+            <div class="letter-sign" id="letterSign">p.s. 밑에 쿠폰 숨겨놨으니까 꼭 긁어봐 👀</div>
+            <svg class="doodle" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 C 10 20, 35 20, 35 35 C 35 20, 60 20, 60 40 C 60 52, 35 58, 35 58 C 35 58, 10 52, 10 40 Z" fill="none" stroke="#ff2e4d" stroke-width="3" stroke-linecap="round"/><path d="M95 18 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z" fill="none" stroke="#ffb000" stroke-width="2.5" stroke-linejoin="round"/></svg>
           </div>
         </div>
       </section>
@@ -1849,6 +1916,37 @@
         </div>
       </section>
 
+      <!-- SCRATCH COUPON -->
+      <section class="section">
+        <div class="section-head reveal">
+          <span class="kicker">Scratch &amp; Win</span>
+          <h2>눈을 긁어서 쿠폰 찾기 🎟️</h2>
+          <p>마우스나 손가락으로 쓱쓱 긁어보세요</p>
+        </div>
+        <div class="scratch reveal" id="scratch">
+          <div class="coupon">
+            <div class="coupon-left"><span>🎟️</span></div>
+            <div class="coupon-body">
+              <small>CHRISTMAS COUPON · No.1225</small>
+              <b>소원 하나 들어주기권</b>
+              <p>유효기간: 평생 · 사용법: 나한테 보여주기</p>
+            </div>
+          </div>
+          <canvas id="scratchCanvas" aria-label="긁는 카드"></canvas>
+        </div>
+      </section>
+
+      <!-- MINI GAME -->
+      <section class="section">
+        <div class="section-head reveal">
+          <span class="kicker">Mini Game</span>
+          <h2>산타 선물 받기 게임 🛷</h2>
+          <p>20초 동안 떨어지는 선물을 받아요 · 석탄은 피하기!</p>
+        </div>
+        <button class="game-start reveal" id="gameOpen">▶ 게임 시작</button>
+        <div class="game-best" id="gameBest"></div>
+      </section>
+
       <!-- HOW TO PLAY -->
       <section class="section">
         <div class="section-head reveal">
@@ -1863,6 +1961,9 @@
           <li><i>🔮</i><b>스노우볼</b><span>스페이스바 · 폰을 흔들어보세요</span></li>
           <li><i>💌</i><b>편지</b><span>봉투를 열면 편지가 타자기처럼 써져요</span></li>
           <li><i>🗓️</i><b>어드벤트 캘린더</b><span>매일 새로운 문이 열려요 · 25일엔 특별한 선물</span></li>
+          <li><i>🎟️</i><b>스크래치 쿠폰</b><span>눈을 긁으면 숨겨진 쿠폰이 나와요</span></li>
+          <li><i>🛷</i><b>선물 받기 게임</b><span>최고 기록에 도전해보세요</span></li>
+          <li><i>🕵️</i><b>숨은 산타</b><span>가만히 있으면 누가 몰래 나타나요…</span></li>
           <li><i>🤫</i><b>비밀 코드</b><span><kbd>choyeon</kbd> · <kbd>love</kbd> 를 입력해보세요</span></li>
         </ul>
       </section>
@@ -1870,6 +1971,7 @@
       <footer class="footer reveal">
         <div class="footer-line"></div>
         <p>Made with <span class="heart-mini">♥</span> for 초연 · Christmas 2026</p>
+        <p class="secret-text">🤫 드래그해서 찾아냈네? 역시 초연이 눈썰미 최고 · 메리 크리스마스!</p>
       </footer>
     </main>
 
@@ -1965,6 +2067,17 @@
     <div id="standing"></div>
 
     <canvas id="pile"></canvas>
+    <div class="game" id="game">
+      <canvas id="gameCanvas"></canvas>
+      <div class="game-hud"><span id="gScore">🎁 0</span><span id="gTime">⏱ 20</span></div>
+      <div class="game-card" id="gameCard">
+        <h3 id="gTitle">🛷 선물 받기 게임</h3>
+        <p id="gDesc">🎁 +1 · 🌟 +3 · 🪨 −2<br />마우스·손가락·← → 키로 썰매를 움직여요</p>
+        <button id="gPlay">시작하기</button>
+        <button class="g-close" id="gClose">닫기</button>
+      </div>
+    </div>
+    <button class="peek" id="peek" aria-label="숨은 산타">🎅</button>
     <div id="dim"></div>
     <div id="flash"></div>
     <canvas id="fx"></canvas>
@@ -2613,6 +2726,7 @@
           if (!flakes[i].mouse && n++ % 2 === 0) flakes.splice(i, 1);
       }
       function loop() {
+        if (gameOn) { lastNow = performance.now(); requestAnimationFrame(loop); return; }
         t++;
         // dt = how many 60fps-frames passed -> motion speed is the same on slow and fast computers
         const now = performance.now();
@@ -3531,37 +3645,222 @@
 
       /* ================= letter ================= */
       // ✏️ 편지 내용은 여기서 바꾸면 돼요
-      const LETTER = `초연아, 메리 크리스마스! 🎄
+      //   {틀린글자|맞는글자} = 오타를 냈다가 지우고 다시 씀 · ~ = 잠깐 멈칫
+      const LETTER = `초연아 메리크리스마{슼|스} 🎄
 
-올 한 해도 정말 수고 많았어.
-네가 웃을 때마다 주변이 반짝반짝 빛나는 것 같아 ✨
+이거 만드는 데 생각보다 오래 걸렸다 ㅋㅋㅋ~
+눈 내리는 거 구경하다가 시간 다 감
 
-추운 겨울에도 늘 따뜻하고 포근하길,
-새해에는 바라는 일들이 전부 이루어지길 바랄게.
+올해 진짜 고생 많{앗|았}어
+맨날 바쁘다 바쁘다 하면서
+결국 할 거 다 해내는 거 보면 좀 멋있음 인정 ㅎ
 
-언제나 고맙고, 언제나 응원해! 💖`;
+추우니까 패딩 꼭 입고 다니고~
+아아만 마시지 말고 따뜻한 것도 좀 마셔 ☕
+
+내년에도 지금처럼만 웃고 다니자
+찍찍이 화이팅 🐭🤍`;
       const envelope = $("#envelope"), letterCard = $("#letterCard"), letterText = $("#letterText");
+      // turn the letter into human-like typing steps: type, pause, backspace
+      function letterOps(src) {
+        const ops = [];
+        const re = /\{([^|}]*)\|([^}]*)\}|~|[\s\S]/gu;
+        let m;
+        while ((m = re.exec(src))) {
+          if (m[1] !== undefined) {
+            for (const c of m[1]) ops.push(["type", c]);
+            ops.push(["pause", 450]);
+            for (const _ of m[1]) ops.push(["back"]);
+            ops.push(["pause", 200]);
+            for (const c of m[2]) ops.push(["type", c]);
+          } else if (m[0] === "~") ops.push(["pause", 750]);
+          else ops.push(["type", m[0]]);
+        }
+        return ops;
+      }
+      function typeLetter() {
+        const ops = letterOps(LETTER);
+        let i = 0, text = "";
+        (function step() {
+          if (i >= ops.length) {
+            letterText.classList.add("done");
+            $("#letterSign").classList.add("show");
+            jingle(3);
+            return;
+          }
+          const [kind, c] = ops[i++];
+          let wait = rand(40, 120);                        // people don't type at a steady speed
+          if (kind === "type") { text += c; if (c === "\n") wait += 260; else if (/[.,!?ㅋㅎ]/.test(c)) wait += 90; }
+          else if (kind === "back") { text = [...text].slice(0, -1).join(""); wait = 70; }
+          else wait = c;
+          letterText.textContent = text;
+          setTimeout(step, wait);
+        })();
+      }
       envelope.addEventListener("click", (e) => {
         e.stopPropagation();
         envelope.classList.add("open");
         jingle(2);
         const r = envelope.getBoundingClientRect();
         burst(r.left + r.width / 2, r.top + r.height * 0.3, 60, ["💌", "💖", "✨"]);
-        setTimeout(() => {
-          letterCard.classList.add("show");
-          let i = 0;
-          const chars = [...LETTER];
-          const typer = setInterval(() => {
-            letterText.textContent += chars[i++] || "";
-            if (i >= chars.length) {
-              clearInterval(typer);
-              letterText.classList.add("done");
-              $("#letterSign").classList.add("show");
-              jingle(3);
-            }
-          }, 55);
-        }, 1100);
+        setTimeout(() => { letterCard.classList.add("show"); setTimeout(typeLetter, 700); }, 1100);
       });
+
+      /* ================= scratch coupon ================= */
+      (function () {
+        const cv = $("#scratchCanvas"), box = $("#scratch"), cx = cv.getContext("2d");
+        let done = false, moves = 0, drawing = false, last = null;
+        function paint() {
+          const r = box.getBoundingClientRect();
+          cv.width = r.width; cv.height = r.height;
+          const g = cx.createLinearGradient(0, 0, r.width, r.height);
+          g.addColorStop(0, "#e9f3ff"); g.addColorStop(0.5, "#c7dcf5"); g.addColorStop(1, "#eef6ff");
+          cx.globalCompositeOperation = "source-over";
+          cx.fillStyle = g; cx.fillRect(0, 0, r.width, r.height);
+          cx.fillStyle = "rgba(255,255,255,.9)";
+          for (let k = 0; k < 70; k++) { cx.beginPath(); cx.arc(Math.random() * r.width, Math.random() * r.height, Math.random() * 3 + 1, 0, 7); cx.fill(); }
+          cx.font = `800 ${Math.max(16, r.width / 20)}px "Pretendard Variable", sans-serif`;
+          cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = "#5b7fb0";
+          cx.fillText("❄️ 여기를 긁어보세요 ❄️", r.width / 2, r.height / 2);
+        }
+        paint();
+        addEventListener("resize", () => { if (!done) paint(); });
+        function scratchAt(x, y) {
+          cx.globalCompositeOperation = "destination-out";
+          cx.lineWidth = 46; cx.lineCap = "round";
+          cx.beginPath(); cx.moveTo(last ? last.x : x, last ? last.y : y); cx.lineTo(x, y); cx.stroke();
+          last = { x, y };
+          if (++moves % 12 === 0) checkDone();
+        }
+        function checkDone() {
+          const d = cx.getImageData(0, 0, cv.width, cv.height).data;
+          let clear = 0, total = 0;
+          for (let k = 3; k < d.length; k += 4 * 16) { total++; if (d[k] < 40) clear++; }
+          if (clear / total > 0.5 && !done) {
+            done = true; cv.classList.add("done");
+            const r = box.getBoundingClientRect();
+            burst(r.left + r.width / 2, r.top + r.height / 2, 140, ["🎟️", "🎉", "💖", "⭐"]);
+            jingle(3); setTimeout(() => jingle(2), 200);
+            hoho(r.left + r.width / 2 - 80, r.top - 10, "당첨! 🎉");
+          }
+        }
+        const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+        cv.addEventListener("pointerdown", (e) => { drawing = true; last = null; try { cv.setPointerCapture(e.pointerId); } catch (_) {} scratchAt(...pos(e)); });
+        cv.addEventListener("pointermove", (e) => { if (drawing) scratchAt(...pos(e)); });
+        cv.addEventListener("pointerup", () => { drawing = false; last = null; });
+        cv.addEventListener("click", (e) => e.stopPropagation());
+      })();
+
+      /* ================= mini game: catch the presents ================= */
+      let gameOn = false;
+      (function () {
+        const game = $("#game"), cv = $("#gameCanvas"), g = cv.getContext("2d"), card = $("#gameCard");
+        let items = [], pops = [], score = 0, timeLeft = 20, sled = { x: 0, tx: 0 }, startAt = 0, lastT = 0, spawnAcc = 0, keys = {};
+        const best = () => +localStorage.getItem("choyeonGameBest") || 0;
+        const showBest = () => { $("#gameBest").textContent = best() ? `🏆 최고 기록: ${best()}점` : ""; };
+        showBest();
+        function size() { cv.width = innerWidth; cv.height = innerHeight; }
+        function open() { size(); game.classList.add("on"); card.classList.remove("hide"); gameOn = true; document.body.classList.add("locked"); drawIdle(); }
+        function close() { game.classList.remove("on"); gameOn = false; document.body.classList.remove("locked"); lastNow = performance.now(); }
+        function drawIdle() { g.clearRect(0, 0, cv.width, cv.height); }
+        function start() {
+          card.classList.add("hide"); items = []; pops = []; score = 0; timeLeft = 20; spawnAcc = 0;
+          sled.x = sled.tx = cv.width / 2; startAt = lastT = performance.now();
+          $("#gScore").textContent = "🎁 0"; jingle(2); requestAnimationFrame(tick);
+        }
+        function end() {
+          const b = best(), isBest = score > b;
+          if (isBest) localStorage.setItem("choyeonGameBest", score);
+          const rank = score >= 30 ? "전설의 산타 👑✨" : score >= 20 ? "산타 수석 조수 🎅" : score >= 10 ? "루돌프급 실력 🦌" : "산타 견습생 🧝";
+          $("#gTitle").textContent = `${score}점! ${isBest ? "🏆 신기록!" : ""}`;
+          $("#gDesc").innerHTML = `등급: <b>${rank}</b><br />최고 기록: ${Math.max(b, score)}점`;
+          $("#gPlay").textContent = "다시 하기";
+          card.classList.remove("hide"); showBest(); jingle(3);
+        }
+        function tick(now) {
+          if (!gameOn) return;
+          const dt2 = Math.min(3, (now - lastT) / 16.667); lastT = now;
+          const elapsed = (now - startAt) / 1000;
+          timeLeft = Math.max(0, 20 - elapsed);
+          $("#gTime").textContent = `⏱ ${Math.ceil(timeLeft)}`;
+          const speed = 3 + elapsed * 0.22;                 // gets faster over time
+          spawnAcc += dt2 * (0.035 + elapsed * 0.003);
+          while (spawnAcc > 1) {
+            spawnAcc--;
+            const r = Math.random();
+            items.push({ x: rand(30, cv.width - 30), y: -30, v: speed * rand(0.8, 1.25), rot: rand(-0.4, 0.4),
+              e: r < 0.2 ? "🪨" : r < 0.3 ? "🌟" : ["🎁", "🎁", "🧸", "🍭", "🍪"][(Math.random() * 5) | 0] });
+          }
+          if (keys.ArrowLeft) sled.tx -= 14 * dt2;
+          if (keys.ArrowRight) sled.tx += 14 * dt2;
+          sled.tx = Math.max(40, Math.min(cv.width - 40, sled.tx));
+          sled.x += (sled.tx - sled.x) * (1 - Math.pow(0.75, dt2));
+          const sy = cv.height - 90;
+          g.clearRect(0, 0, cv.width, cv.height);
+          // falling items
+          g.textAlign = "center"; g.textBaseline = "middle"; g.font = "42px serif";
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i]; it.y += it.v * dt2;
+            if (Math.abs(it.x - sled.x) < 50 && Math.abs(it.y - sy) < 34) {
+              const pts = it.e === "🪨" ? -2 : it.e === "🌟" ? 3 : 1;
+              score = Math.max(0, score + pts);
+              pops.push({ x: it.x, y: sy - 40, txt: (pts > 0 ? "+" : "") + pts, c: pts > 0 ? "#ffd23f" : "#ff4d6d", life: 1 });
+              if (pts > 0) tone(1300 + pts * 200, 0, 0.15, "sine", 0.08); else tone(140, 0, 0.25, "square", 0.06);
+              $("#gScore").textContent = `🎁 ${score}`;
+              items.splice(i, 1); continue;
+            }
+            if (it.y > cv.height + 40) { items.splice(i, 1); continue; }
+            g.save(); g.translate(it.x, it.y); g.rotate(it.rot); g.fillText(it.e, 0, 0); g.restore();
+          }
+          // sled
+          g.font = "64px serif"; g.fillText("🛷", sled.x, sy);
+          g.font = "40px serif"; g.fillText("🎅", sled.x - 6, sy - 34);
+          // +1 pops
+          g.font = "800 26px Pretendard Variable, sans-serif";
+          for (let i = pops.length - 1; i >= 0; i--) {
+            const p = pops[i]; p.y -= 1.2 * dt2; p.life -= 0.025 * dt2;
+            if (p.life <= 0) { pops.splice(i, 1); continue; }
+            g.globalAlpha = p.life; g.fillStyle = p.c; g.fillText(p.txt, p.x, p.y);
+          }
+          g.globalAlpha = 1;
+          if (timeLeft <= 0) return end();
+          requestAnimationFrame(tick);
+        }
+        const aim = (x) => (sled.tx = x);
+        cv.addEventListener("pointermove", (e) => aim(e.clientX));
+        cv.addEventListener("pointerdown", (e) => aim(e.clientX));
+        addEventListener("keydown", (e) => { if (gameOn && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { keys[e.key] = true; e.preventDefault(); } });
+        addEventListener("keyup", (e) => { keys[e.key] = false; });
+        addEventListener("resize", () => { if (gameOn) size(); });
+        $("#gameOpen").addEventListener("click", (e) => { e.stopPropagation(); $("#gTitle").textContent = "🛷 선물 받기 게임"; $("#gPlay").textContent = "시작하기";
+          $("#gDesc").innerHTML = "🎁 +1 · 🌟 +3 · 🪨 −2<br />마우스·손가락·← → 키로 썰매를 움직여요"; open(); });
+        $("#gPlay").addEventListener("click", (e) => { e.stopPropagation(); start(); });
+        $("#gClose").addEventListener("click", (e) => { e.stopPropagation(); close(); });
+        game.addEventListener("click", (e) => e.stopPropagation());
+      })();
+
+      /* ================= easter eggs ================= */
+      // 1) tab title changes when she leaves the tab
+      const baseTitle = document.title;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) document.title = "🥺 초연아 어디 가…";
+        else { document.title = "🎉 돌아왔다!"; setTimeout(() => (document.title = baseTitle), 2000); }
+      });
+      // 2) Santa peeks in if nothing happens for a while
+      const peek = $("#peek");
+      let idleTimer;
+      function resetIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (!gameOn && !$("#intro")) peek.classList.add("show"); }, 22000); }
+      ["pointermove", "keydown", "scroll", "touchstart"].forEach((ev) => addEventListener(ev, resetIdle, { passive: true }));
+      resetIdle();
+      peek.addEventListener("click", (e) => {
+        e.stopPropagation();
+        peek.classList.remove("show");
+        hoho(e.clientX, e.clientY - 80, "들켰다! 🎅 선물 받아~");
+        for (let k = 0; k < 8; k++) setTimeout(() => gifts.push({ x: rand(W * 0.1, W * 0.9), y: -30, vx: rand(-1, 1), vy: 0, rot: 0, vr: rand(-0.1, 0.1), e: GIFT_EMOJI[(Math.random() * GIFT_EMOJI.length) | 0] }), k * 160);
+        jingle(3);
+      });
+      // 3) a note for anyone who opens the developer console
+      console.log("%c🎄 초연아 메리 크리스마스! 여기까지 찾아왔어? 대단해 🤍", "font-size:18px;color:#ff2e4d;font-weight:bold");
 
       /* ================= advent calendar ================= */
       const ADVENT = [
