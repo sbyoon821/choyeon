@@ -2952,7 +2952,16 @@
         setTimeout(() => {
           const off = document.createElement("canvas"),
             x = off.getContext("2d");
-          const fs = Math.min(W * (text.length > 3 ? 0.17 : 0.26), 300);
+          // measure the real text width and shrink until it fits the screen
+          x.font = `100px 'Black Han Sans', sans-serif`;
+          const w100 = x.measureText(text).width || 300;
+          const fs = Math.floor(
+            Math.min(
+              (W * 0.72 * 100) / w100, // ≤ 72% of screen width
+              H * 0.3, // ≤ 30% of screen height
+              260,
+            ),
+          );
           off.width = W;
           off.height = Math.ceil(fs * 1.4);
           x.font = `${fs}px 'Black Han Sans', sans-serif`;
@@ -2978,7 +2987,7 @@
                   phase: 0,
                   hold: Math.round(rand(250, 275)),
                   life: 1,
-                  size: rand(10, 15) * (W < 700 ? 0.8 : 1),
+                  size: rand(1.8, 2.6) * step,
                   h: (xx / W) * 360,
                 });
               }
